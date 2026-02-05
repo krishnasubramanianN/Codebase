@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flask DevOps App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <p class="eyebrow">Python • Flask • Jenkins</p>
+        <h1>Cloud-ready Flask application</h1>
+        <p class="subtitle">
+          A lightweight web app designed for CI/CD pipelines and load-balanced
+          deployments on EC2, Azure VMs, or local VirtualBox clusters.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <span>Environment</span>
+            <strong>{{ environment }}</strong>
+          </div>
+          <div class="stat">
+            <span>Version</span>
+            <strong>{{ version }}</strong>
+          </div>
+          <div class="stat">
+            <span>Health Check</span>
+            <strong>/health</strong>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge">Hostname: {{ hostname }}</span>
+          <span class="badge">Deployed: {{ timestamp }}</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>What this app does</h2>
+        <ul>
+          <li>Shows which server handled the request (useful for load tests).</li>
+          <li>Exposes a JSON health endpoint for monitoring and CI checks.</li>
+          <li>Provides a clean HTML/CSS frontend with no dependencies.</li>
+        </ul>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h3>CI/CD Ready</h3>
+          <p>
+            Jenkins can build, test, and deploy this app automatically. The
+            included pipeline installs dependencies and runs tests in minutes.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Cloud Deployments</h3>
+          <p>
+            Run it on AWS EC2 or Azure VM behind a load balancer. Scale by adding
+            more VM instances with the same image.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Local VM Labs</h3>
+          <p>
+            Simulate production using VirtualBox by cloning multiple VMs and
+            placing a reverse proxy in front of them.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p>Flask DevOps App &copy; {{ year }}</p>
+      </div>
+    </footer>
+  </body>
+</html>
